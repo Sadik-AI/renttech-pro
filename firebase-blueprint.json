@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and account settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email", "description": "User's email address" },
+        "displayName": { "type": "string", "description": "User's full name" },
+        "photoURL": { "type": "string", "format": "uri", "description": "User's profile picture URL" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User's access level" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Hardware device available for rent",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Device name" },
+        "brand": { "type": "string", "description": "Manufacturer" },
+        "category": { "type": "string", "description": "Device category" },
+        "price": { "type": "number", "description": "Monthly rental price" },
+        "rating": { "type": "number", "description": "User rating" },
+        "reviews": { "type": "integer", "description": "Number of reviews" },
+        "image": { "type": "string", "format": "uri", "description": "Primary product image" },
+        "available": { "type": "boolean", "description": "Current availability status" },
+        "specs": {
+          "type": "object",
+          "properties": {
+            "cpu": { "type": "string" },
+            "ram": { "type": "string" },
+            "storage": { "type": "string" },
+            "gpu": { "type": "string" },
+            "screen": { "type": "string" }
+          }
+        }
+      },
+      "required": ["name", "brand", "category", "price", "available"]
+    },
+    "Rental": {
+      "title": "Rental",
+      "description": "A rental transaction between a user and a device",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the renting user" },
+        "productId": { "type": "string", "description": "ID of the rented product" },
+        "productName": { "type": "string", "description": "Name of the product at time of rental" },
+        "status": { "type": "string", "enum": ["pending", "active", "completed", "cancelled"], "description": "Current status of the rental" },
+        "startDate": { "type": "string", "format": "date-time", "description": "Start of rental period" },
+        "endDate": { "type": "string", "format": "date-time", "description": "End of rental period" },
+        "monthlyPrice": { "type": "number", "description": "Agreed monthly price" },
+        "deposit": { "type": "number", "description": "Security deposit paid" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Booking creation timestamp" }
+      },
+      "required": ["userId", "productId", "status", "startDate", "endDate", "monthlyPrice"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Billing record for a rental",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the user" },
+        "rentalId": { "type": "string", "description": "ID of the associated rental" },
+        "amount": { "type": "number", "description": "Total amount due" },
+        "status": { "type": "string", "enum": ["paid", "unpaid", "overdue"], "description": "Payment status" },
+        "dueDate": { "type": "string", "format": "date-time", "description": "Payment due date" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Invoice generation timestamp" }
+      },
+      "required": ["userId", "amount", "status", "dueDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Hardware inventory documents"
+    },
+    "/rentals/{rentalId}": {
+      "schema": "Rental",
+      "description": "Rental transaction documents"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "Billing and payment documents"
+    }
+  }
+}
